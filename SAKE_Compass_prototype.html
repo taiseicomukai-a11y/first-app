@@ -17,6 +17,10 @@
       --line: #dbe4ec;
       --accent: #0f3d5e;
       --accent-2: #2f8a9b;
+      --pop-pink: #f06b9a;
+      --pop-yellow: #f6c85f;
+      --pop-mint: #49c6a7;
+      --pop-coral: #f47d5b;
       --gold: #c7922b;
       --rose: #c45b78;
       --green: #3c8068;
@@ -33,6 +37,10 @@
       --line: #2e3c49;
       --accent: #8dc8e8;
       --accent-2: #74d0c0;
+      --pop-pink: #ff8bb2;
+      --pop-yellow: #ffd977;
+      --pop-mint: #73e3c4;
+      --pop-coral: #ff9a78;
       --gold: #e4ba65;
       --rose: #e58aa3;
       --green: #82c9a8;
@@ -43,7 +51,10 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--pop-yellow) 18%, transparent), transparent 34%),
+        linear-gradient(225deg, color-mix(in srgb, var(--pop-mint) 14%, transparent), transparent 36%),
+        var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif;
       letter-spacing: 0;
@@ -95,6 +106,7 @@
       color: white;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       font-weight: 800;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 22%, transparent);
     }
 
     .brand h1 {
@@ -179,9 +191,10 @@
       padding: 0 16px;
       border-radius: 8px;
       color: #fff;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       font-weight: 700;
       white-space: nowrap;
+      box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 18%, transparent);
     }
 
     .chips {
@@ -207,6 +220,289 @@
 
     .section {
       margin-top: 24px;
+    }
+
+    .page {
+      display: none;
+      padding-top: 18px;
+    }
+
+    .app > section:not(.page) {
+      display: none !important;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+    }
+
+    .nav-button {
+      min-height: 38px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--panel);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav-button.active {
+      color: white;
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .menu-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      align-content: space-between;
+      min-height: 230px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 88%, white), var(--panel));
+      text-align: left;
+      box-shadow: 0 14px 30px rgba(20, 34, 50, 0.09);
+    }
+
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 6px;
+      background: var(--accent);
+    }
+
+    .menu-card:nth-child(1) { background: linear-gradient(180deg, color-mix(in srgb, var(--pop-pink) 12%, var(--panel)), var(--panel)); }
+    .menu-card:nth-child(2) { background: linear-gradient(180deg, color-mix(in srgb, var(--pop-yellow) 16%, var(--panel)), var(--panel)); }
+    .menu-card:nth-child(3) { background: linear-gradient(180deg, color-mix(in srgb, var(--pop-mint) 14%, var(--panel)), var(--panel)); }
+    .menu-card:nth-child(4) { background: linear-gradient(180deg, color-mix(in srgb, var(--pop-coral) 12%, var(--panel)), var(--panel)); }
+
+    .menu-card:nth-child(1)::before { background: var(--pop-pink); }
+    .menu-card:nth-child(2)::before { background: var(--pop-yellow); }
+    .menu-card:nth-child(3)::before { background: var(--pop-mint); }
+    .menu-card:nth-child(4)::before { background: var(--pop-coral); }
+
+    .menu-card::after {
+      content: attr(data-index);
+      position: absolute;
+      right: 14px;
+      top: 16px;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .menu-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+      transform: translateY(-3px);
+    }
+
+    .menu-card h3 {
+      margin: 0;
+      font-size: 20px;
+      padding-right: 38px;
+    }
+
+    .menu-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+      padding-right: 28px;
+    }
+
+    .menu-card span {
+      margin-top: 20px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .menu-visual {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      margin: 16px 0 14px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 70% 22%, color-mix(in srgb, var(--pop-yellow) 50%, transparent) 0 7px, transparent 8px),
+        color-mix(in srgb, var(--panel) 80%, transparent);
+    }
+
+    .menu-visual::before,
+    .menu-visual::after,
+    .sake-bottle,
+    .sake-cup,
+    .sake-label,
+    .sake-map-line,
+    .sake-dot {
+      content: "";
+      position: absolute;
+      display: block;
+    }
+
+    .menu-visual.bottle .sake-bottle {
+      left: 30px;
+      top: 12px;
+      width: 25px;
+      height: 61px;
+      border-radius: 9px 9px 7px 7px;
+      background: linear-gradient(180deg, #17436b, #0f2f4a);
+      box-shadow: inset 5px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .menu-visual.bottle .sake-bottle::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: -12px;
+      width: 13px;
+      height: 18px;
+      border-radius: 5px 5px 2px 2px;
+      background: #0f2f4a;
+    }
+
+    .menu-visual.bottle .sake-label {
+      left: 34px;
+      top: 42px;
+      width: 17px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--pop-yellow);
+    }
+
+    .menu-visual.cup .sake-cup {
+      left: 23px;
+      top: 31px;
+      width: 42px;
+      height: 30px;
+      border-radius: 5px 5px 18px 18px;
+      background: linear-gradient(180deg, #ffffff, #dfeefa);
+      border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      box-shadow: 0 8px 0 color-mix(in srgb, var(--pop-pink) 20%, transparent);
+    }
+
+    .menu-visual.cup .sake-cup::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      width: 24px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pop-pink);
+    }
+
+    .menu-visual.tokkuri .sake-bottle {
+      left: 32px;
+      top: 18px;
+      width: 28px;
+      height: 52px;
+      border-radius: 16px 16px 13px 13px;
+      background: linear-gradient(180deg, #f8fbff, #b9dceb);
+      border: 2px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+
+    .menu-visual.tokkuri .sake-bottle::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: -18px;
+      width: 9px;
+      height: 20px;
+      border-radius: 5px 5px 0 0;
+      background: #b9dceb;
+      border: 2px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      border-bottom: 0;
+    }
+
+    .menu-visual.tokkuri .sake-cup {
+      left: 15px;
+      top: 50px;
+      width: 22px;
+      height: 16px;
+      border-radius: 3px 3px 10px 10px;
+      background: var(--pop-mint);
+    }
+
+    .menu-visual.map-ochoko .sake-cup {
+      left: 18px;
+      top: 30px;
+      width: 50px;
+      height: 35px;
+      border-radius: 8px 8px 22px 22px;
+      background: linear-gradient(180deg, #ffffff, #eaf4f8);
+      border: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .menu-visual.map-ochoko .sake-map-line {
+      left: 27px;
+      top: 41px;
+      width: 33px;
+      height: 15px;
+      border-top: 2px solid var(--pop-coral);
+      border-right: 2px solid var(--pop-coral);
+      transform: rotate(-12deg);
+    }
+
+    .menu-visual.map-ochoko .sake-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pop-coral);
+      box-shadow: 18px -8px 0 var(--pop-mint), 32px 4px 0 var(--pop-pink);
+      left: 24px;
+      top: 48px;
+    }
+
+    .home-stats {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-strong);
+    }
+
+    .stat-pill strong {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .stat-pill span {
+      color: var(--muted);
+      font-size: 12px;
     }
 
     .section-head {
@@ -247,7 +543,7 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       background: var(--panel);
-      box-shadow: 0 8px 24px rgba(20, 34, 50, 0.05);
+      box-shadow: 0 10px 26px rgba(20, 34, 50, 0.07);
     }
 
     .sake-card {
@@ -406,29 +702,55 @@
 
     .dot {
       position: absolute;
-      width: 16px;
-      height: 16px;
-      border: 3px solid var(--panel);
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 1px solid color-mix(in srgb, var(--panel) 70%, transparent);
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
     .dot.active {
-      width: 22px;
-      height: 22px;
+      width: 11px;
+      height: 11px;
+      border-width: 2px;
       background: var(--rose);
+      z-index: 3;
     }
 
     .dot span {
       position: absolute;
-      left: 18px;
-      top: -5px;
-      min-width: 82px;
+      left: 12px;
+      top: 50%;
+      z-index: 5;
+      width: max-content;
+      max-width: 180px;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
       color: var(--ink);
+      background: var(--panel);
+      box-shadow: var(--shadow);
       font-size: 12px;
       font-weight: 700;
-      white-space: nowrap;
+      line-height: 1.35;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-50%) translateX(-4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      white-space: normal;
+    }
+
+    .dot:hover,
+    .dot:focus-visible {
+      z-index: 8;
+    }
+
+    .dot:hover span,
+    .dot:focus-visible span {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
     }
 
     .quiz {
@@ -445,6 +767,51 @@
       margin: 0;
       color: var(--muted);
       font-size: 13px;
+    }
+
+    .diagnosis-result {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+    }
+
+    .diagnosis-result h4 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .diagnosis-result p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 13px;
+    }
+
+    .mini-rank {
+      display: grid;
+      gap: 6px;
+    }
+
+    .mini-rank button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--panel);
+      text-align: left;
+    }
+
+    .mini-rank small {
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .segmented {
@@ -479,7 +846,8 @@
 
     @media (max-width: 940px) {
       .hero,
-      .layout {
+      .layout,
+      .menu-grid {
         grid-template-columns: 1fr;
       }
 
@@ -533,7 +901,143 @@
       <button class="icon-button" id="themeToggle" title="ダークモード切替" aria-label="ダークモード切替">◐</button>
     </header>
 
-    <section class="hero">
+    <section class="page active" data-page="home">
+      <div class="hero">
+        <div class="headline">
+          <h2>甘口・辛口の前に、好きな味の言葉で選ぶ。</h2>
+          <p>レビュー表現をLLMでクラスタリングし、「白ワインみたい」「ジュース感覚」「食事に合わせやすい」といった初心者に伝わる味覚言語へ翻訳します。</p>
+        </div>
+
+        <div class="quick-panel">
+          <div class="section-head">
+            <div>
+              <h3>SAKE Compass</h3>
+              <p>初心者向けの言葉で、銘柄・特徴・相性・味覚分布を探索できます</p>
+            </div>
+          </div>
+          <div class="home-stats">
+            <div class="stat-pill"><span>収録銘柄</span><strong>713</strong></div>
+            <div class="stat-pill"><span>味覚タグ</span><strong>100+</strong></div>
+            <div class="stat-pill"><span>探索モード</span><strong>4</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" data-nav="search" data-index="01">
+          <div class="menu-visual bottle" aria-hidden="true">
+            <i class="sake-bottle"></i>
+            <i class="sake-label"></i>
+          </div>
+          <div>
+            <h3>銘柄検索</h3>
+            <p>銘柄名、蔵元、都道府県、味覚タグから日本酒を探します。</p>
+          </div>
+          <span>検索する</span>
+        </button>
+        <button class="menu-card" data-nav="recommend" data-index="02">
+          <div class="menu-visual cup" aria-hidden="true">
+            <i class="sake-cup"></i>
+          </div>
+          <div>
+            <h3>おすすめ銘柄</h3>
+            <p>「白ワインみたい」「食事に合わせやすい」などの特徴から候補を並べます。</p>
+          </div>
+          <span>特徴から探す</span>
+        </button>
+        <button class="menu-card" data-nav="diagnosis" data-index="03">
+          <div class="menu-visual tokkuri" aria-hidden="true">
+            <i class="sake-bottle"></i>
+            <i class="sake-cup"></i>
+          </div>
+          <div>
+            <h3>日本酒診断</h3>
+            <p>ビール、ワイン、甘い飲み物、ブラックコーヒーの好みから相性を計算します。</p>
+          </div>
+          <span>診断する</span>
+        </button>
+        <button class="menu-card" data-nav="map" data-index="04">
+          <div class="menu-visual map-ochoko" aria-hidden="true">
+            <i class="sake-cup"></i>
+            <i class="sake-map-line"></i>
+            <i class="sake-dot"></i>
+          </div>
+          <div>
+            <h3>味覚マップ</h3>
+            <p>味の近い日本酒が近くに並ぶマップから直感的に探索します。</p>
+          </div>
+          <span>マップを見る</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="page" data-page="search">
+      <div class="page-actions" data-page-actions></div>
+      <div class="section-head">
+        <div>
+          <h3>銘柄検索</h3>
+          <p>銘柄名、蔵元、地域、味覚タグで検索できます</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="銘柄名で検索 例: 田酒、陸奥八仙、亀泉">
+          <button class="primary" id="searchButton">検索</button>
+        </div>
+      </div>
+      <div class="grid section" id="searchResults"></div>
+      <div class="empty" id="searchEmptyState" hidden>検索条件に合う銘柄が見つかりませんでした。</div>
+    </section>
+
+    <section class="page" data-page="recommend">
+      <div class="page-actions" data-page-actions></div>
+      <div class="section-head">
+        <div>
+          <h3>おすすめ銘柄</h3>
+          <p id="resultLabel">特徴を選ぶと近い銘柄に並び替えます</p>
+        </div>
+      </div>
+      <div class="quick-panel">
+        <div class="chips" id="featureChips"></div>
+      </div>
+      <div class="layout section">
+        <div>
+          <div class="grid" id="sakeGrid"></div>
+          <div class="empty" id="emptyState" hidden>条件に合う銘柄が見つかりませんでした。</div>
+        </div>
+
+        <aside class="detail" id="detailPanel"></aside>
+      </div>
+    </section>
+
+    <section class="page" data-page="diagnosis">
+      <div class="page-actions" data-page-actions></div>
+      <div class="section-head">
+        <div>
+          <h3>あなたに合う日本酒診断</h3>
+          <p>回答から嗜好ベクトルを作り、おすすめ候補を再計算します</p>
+        </div>
+      </div>
+      <div class="card quiz" id="quiz"></div>
+    </section>
+
+    <section class="page" data-page="map">
+      <div class="page-actions" data-page-actions></div>
+      <div class="section-head">
+        <div>
+          <h3>味覚マップ</h3>
+          <p>近い味の日本酒が近くに配置されるUMAP風プロトタイプ</p>
+        </div>
+      </div>
+      <div class="map" id="tasteMap">
+        <span class="axis left">日本酒らしい</span>
+        <span class="axis right">ワイン感</span>
+        <span class="axis top">香り華やか</span>
+        <span class="axis bottom">食事向き</span>
+      </div>
+    </section>
+
+    <section class="hero" hidden>
       <div class="headline">
         <h2>甘口・辛口の前に、好きな味の言葉で選ぶ。</h2>
         <p>レビュー表現をLLMでクラスタリングし、「白ワインみたい」「ジュース感覚」「食事に合わせやすい」といった初心者に伝わる味覚言語へ翻訳します。</p>
@@ -713,7 +1217,10 @@
       activeFeatures: new Set(),
       selectedId: sakes[0]?.id || "dassai45",
       query: "",
-      quiz: {}
+      quiz: {},
+      diagnosis: null,
+      page: "home",
+      pageHistory: []
     };
 
     let radarChart;
@@ -737,8 +1244,44 @@
       let items = sakes.filter(sake => !q || [sake.name, sake.brewery, sake.prefecture, sake.cluster, ...sake.tags].join(" ").toLowerCase().includes(q));
       if (state.activeFeatures.size > 0) {
         items = items.map(sake => ({ ...sake, score: scoreFor(sake) })).sort((a, b) => b.score - a.score);
+      } else if (state.diagnosis) {
+        items = items
+          .map(sake => ({ ...sake, score: cosine(sake.features, state.diagnosis.vector) }))
+          .sort((a, b) => b.score - a.score);
       }
       return items;
+    }
+
+    function goToPage(page, push = true) {
+      if (state.page === page) return;
+      if (push) state.pageHistory.push(state.page);
+      state.page = page;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      const previous = state.pageHistory.pop() || "home";
+      state.page = previous;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPages() {
+      document.querySelectorAll("[data-page]").forEach(page => {
+        page.classList.toggle("active", page.dataset.page === state.page);
+      });
+
+      document.querySelectorAll("[data-page-actions]").forEach(container => {
+        container.innerHTML = `
+          <button class="nav-button" data-back>戻る</button>
+          <button class="nav-button ${state.page === "home" ? "active" : ""}" data-nav="home">目次</button>
+          <button class="nav-button ${state.page === "search" ? "active" : ""}" data-nav="search">銘柄検索</button>
+          <button class="nav-button ${state.page === "recommend" ? "active" : ""}" data-nav="recommend">おすすめ銘柄</button>
+          <button class="nav-button ${state.page === "diagnosis" ? "active" : ""}" data-nav="diagnosis">日本酒診断</button>
+          <button class="nav-button ${state.page === "map" ? "active" : ""}" data-nav="map">味覚マップ</button>
+        `;
+      });
     }
 
     function renderFeatureChips() {
@@ -765,6 +1308,8 @@
       empty.hidden = items.length > 0;
       document.getElementById("resultLabel").textContent = state.activeFeatures.size
         ? `選択中: ${[...state.activeFeatures].join(" / ")} / ${items.length}件中 上位${visibleItems.length}件`
+        : state.diagnosis
+        ? `診断結果: ${state.diagnosis.best.name} / 相性上位${visibleItems.length}件を表示`
         : `${items.length}件中 ${visibleItems.length}件を表示。特徴を選ぶと近い銘柄に並び替えます`;
 
       visibleItems.forEach(sake => {
@@ -790,6 +1335,37 @@
             ${bar("食事相性", sake.features[3])}
           </div>
           <div class="tags">${sake.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+        `;
+        grid.appendChild(button);
+      });
+    }
+
+    function renderSearchResults() {
+      const grid = document.getElementById("searchResults");
+      const empty = document.getElementById("searchEmptyState");
+      if (!grid || !empty) return;
+
+      const items = filteredSakes().slice(0, state.query.trim() ? 24 : 12);
+      grid.innerHTML = "";
+      empty.hidden = items.length > 0;
+
+      items.forEach(sake => {
+        const button = document.createElement("button");
+        button.className = "card sake-card";
+        button.addEventListener("click", () => {
+          state.selectedId = sake.id;
+          goToPage("recommend");
+        });
+        button.innerHTML = `
+          <div class="sake-top">
+            <div>
+              <h4>${sake.name}</h4>
+              <p class="meta">${sake.brewery} / ${sake.prefecture}</p>
+            </div>
+            <span class="cluster">${sake.cluster}</span>
+          </div>
+          <p class="explain">${sake.summary}</p>
+          <div class="tags">${sake.tags.slice(0, 6).map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
         `;
         grid.appendChild(button);
       });
@@ -923,7 +1499,7 @@
             ${Object.keys(question.values).map(choice => `<button data-q="${question.id}" data-choice="${choice}" class="${state.quiz[question.id] === choice ? "active" : ""}">${choice}</button>`).join("")}
           </div>
         </div>
-      `).join("") + `<button class="primary" id="diagnosisButton" style="min-height:44px">診断する</button>`;
+      `).join("") + `<button class="primary" id="diagnosisButton" style="min-height:44px">診断する</button>${renderDiagnosisResult()}`;
 
       quiz.querySelectorAll("[data-q]").forEach(button => {
         button.addEventListener("click", () => {
@@ -939,12 +1515,55 @@
           if (!choice) return;
           question.values[choice].forEach((delta, i) => base[i] = Math.max(0, Math.min(100, base[i] + delta)));
         });
-        const best = sakes.map(sake => ({ sake, score: cosine(sake.features, base) })).sort((a, b) => b.score - a.score)[0].sake;
+        const ranked = sakes
+          .map(sake => ({ sake, score: cosine(sake.features, base) }))
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 5);
+        const best = ranked[0].sake;
         state.selectedId = best.id;
         state.activeFeatures.clear();
-        document.getElementById("resultLabel").textContent = `診断結果: ${best.name}`;
+        state.query = "";
+        document.getElementById("searchInput").value = "";
+        state.diagnosis = {
+          vector: base,
+          best,
+          ranked,
+          answered: Object.keys(state.quiz).length
+        };
         render();
       });
+
+      quiz.querySelectorAll("[data-diagnosis-sake]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.selectedId = button.dataset.diagnosisSake;
+          render();
+        });
+      });
+    }
+
+    function renderDiagnosisResult() {
+      if (!state.diagnosis) return "";
+      const { best, ranked, answered } = state.diagnosis;
+      const answerNote = answered === quizQuestions.length
+        ? "4問すべての回答から嗜好ベクトルを作成しました。"
+        : `${answered}問の回答と未回答の標準値から嗜好ベクトルを作成しました。`;
+      return `
+        <div class="diagnosis-result">
+          <div>
+            <p>診断結果</p>
+            <h4>${best.name}</h4>
+          </div>
+          <p>${answerNote} 「${best.tags.slice(0, 3).join("」「")}」の傾向が近いため、あなたに合う候補として推薦しています。</p>
+          <div class="mini-rank">
+            ${ranked.map(({ sake, score }, index) => `
+              <button data-diagnosis-sake="${sake.id}">
+                <span>${index + 1}. ${sake.name}</span>
+                <small>${Math.round(score * 100)}%</small>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
     }
 
     function renderMap() {
@@ -953,9 +1572,10 @@
       sakes.forEach(sake => {
         const dot = document.createElement("button");
         dot.className = `dot ${sake.id === state.selectedId ? "active" : ""}`;
-        dot.style.left = `calc(${sake.x}% - 8px)`;
-        dot.style.top = `calc(${sake.y}% - 8px)`;
+        dot.style.left = `calc(${sake.x}% - ${sake.id === state.selectedId ? 5.5 : 3.5}px)`;
+        dot.style.top = `calc(${sake.y}% - ${sake.id === state.selectedId ? 5.5 : 3.5}px)`;
         dot.title = sake.name;
+        dot.setAttribute("aria-label", sake.name);
         dot.innerHTML = `<span>${sake.name}</span>`;
         dot.addEventListener("click", () => {
           state.selectedId = sake.id;
@@ -966,12 +1586,25 @@
     }
 
     function render() {
+      renderPages();
       renderFeatureChips();
+      renderSearchResults();
       renderGrid();
       renderDetail();
       renderQuiz();
       renderMap();
     }
+
+    document.addEventListener("click", event => {
+      const nav = event.target.closest("[data-nav]");
+      if (nav) {
+        goToPage(nav.dataset.nav);
+        return;
+      }
+
+      const back = event.target.closest("[data-back]");
+      if (back) goBack();
+    });
 
     document.getElementById("searchButton").addEventListener("click", () => {
       state.query = document.getElementById("searchInput").value;
