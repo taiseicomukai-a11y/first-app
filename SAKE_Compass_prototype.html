@@ -90,6 +90,10 @@
       border-bottom: 1px solid var(--line);
     }
 
+    .topbar {
+      display: none;
+    }
+
     .brand {
       display: flex;
       align-items: center;
@@ -130,6 +134,41 @@
       border-radius: 8px;
       color: var(--ink);
       background: var(--panel);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+      overflow-x: auto;
+      padding: 3px;
+      scrollbar-width: none;
+    }
+
+    .top-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-nav button {
+      flex: 0 0 auto;
+      min-height: 32px;
+      padding: 6px 10px;
+      border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+      border-radius: 999px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--panel) 72%, transparent);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .top-nav button.active {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+      background: color-mix(in srgb, var(--accent) 10%, var(--panel));
     }
 
     .hero {
@@ -187,6 +226,77 @@
       outline: none;
     }
 
+    .filter-panel {
+      display: grid;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .range-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .range-head strong {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .rating-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .rating-button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--panel-strong);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .rating-button.active {
+      color: white;
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .ease-rating {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .ease-rating strong {
+      color: var(--gold);
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .ease-rating strong span {
+      margin-left: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .filter-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
     .primary {
       padding: 0 16px;
       border-radius: 8px;
@@ -236,20 +346,27 @@
     }
 
     .page-actions {
+      position: sticky;
+      top: 0;
+      z-index: 18;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 0 0 16px;
+      margin: -18px -18px 16px;
+      padding: 10px 18px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
     }
 
     .nav-button {
-      min-height: 38px;
-      padding: 8px 11px;
+      min-height: 34px;
+      padding: 7px 10px;
       border: 1px solid var(--line);
       border-radius: 8px;
       color: var(--ink);
       background: var(--panel);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -631,8 +748,28 @@
     .detail {
       position: sticky;
       top: 82px;
+      align-self: start;
       display: grid;
       gap: 12px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 6px;
+      scrollbar-color: color-mix(in srgb, var(--accent) 45%, var(--line)) transparent;
+      scrollbar-width: thin;
+    }
+
+    .detail::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .detail::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 35%, var(--line));
+    }
+
+    .detail::-webkit-scrollbar-track {
+      background: transparent;
     }
 
     .detail h3 {
@@ -753,6 +890,22 @@
       transform: translateY(-50%) translateX(0);
     }
 
+    .map-detail {
+      margin-top: 14px;
+    }
+
+    .map-detail h4 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .map-detail p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
     .quiz {
       display: grid;
       gap: 12px;
@@ -790,6 +943,18 @@
       font-size: 13px;
     }
 
+    .diagnosis-summary {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .diagnosis-summary p {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
     .mini-rank {
       display: grid;
       gap: 6px;
@@ -807,6 +972,11 @@
       color: var(--ink);
       background: var(--panel);
       text-align: left;
+    }
+
+    .mini-rank button.active {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+      background: color-mix(in srgb, var(--accent) 10%, var(--panel));
     }
 
     .mini-rank small {
@@ -853,6 +1023,9 @@
 
       .detail {
         position: static;
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
       }
     }
 
@@ -862,8 +1035,32 @@
       }
 
       .topbar {
+        flex-wrap: wrap;
         margin: -14px -14px 6px;
         padding: 12px 14px;
+      }
+
+      .page-actions {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: -14px -14px 14px;
+        padding: 9px 14px;
+        scrollbar-width: none;
+      }
+
+      .page-actions::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-button {
+        flex: 0 0 auto;
+      }
+
+      .top-nav {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: flex-start;
+        margin: 0 -2px;
       }
 
       .headline h2 {
@@ -889,7 +1086,7 @@
   </style>
 </head>
 <body>
-  <main class="app" data-theme="light">
+  <main class="app" data-theme="light" data-current-page="home">
     <header class="topbar">
       <div class="brand">
         <div class="mark">SC</div>
@@ -898,6 +1095,13 @@
           <p>初心者の言葉で探す日本酒</p>
         </div>
       </div>
+      <nav class="top-nav" aria-label="ページ移動">
+        <button data-nav="home" data-top-nav="home">目次</button>
+        <button data-nav="search" data-top-nav="search">銘柄検索</button>
+        <button data-nav="recommend" data-top-nav="recommend">おすすめ</button>
+        <button data-nav="diagnosis" data-top-nav="diagnosis">診断</button>
+        <button data-nav="map" data-top-nav="map">味覚マップ</button>
+      </nav>
       <button class="icon-button" id="themeToggle" title="ダークモード切替" aria-label="ダークモード切替">◐</button>
     </header>
 
@@ -984,9 +1188,29 @@
           <input id="searchInput" type="search" placeholder="銘柄名で検索 例: 田酒、陸奥八仙、亀泉">
           <button class="primary" id="searchButton">検索</button>
         </div>
+        <div class="filter-panel">
+          <div class="range-head">
+            <span>飲みやすさで絞り込み</span>
+            <strong id="drinkabilityValue">指定なし</strong>
+          </div>
+          <div class="rating-buttons" id="drinkabilityButtons" aria-label="飲みやすさで絞り込み">
+            <button class="rating-button" data-drinkability-level="1">1</button>
+            <button class="rating-button" data-drinkability-level="2">2</button>
+            <button class="rating-button" data-drinkability-level="3">3</button>
+            <button class="rating-button" data-drinkability-level="4">4</button>
+            <button class="rating-button" data-drinkability-level="5">5</button>
+          </div>
+          <p class="filter-note">登録銘柄全体の中で飲みやすさを5段階に相対分類します。選んだ段階だけを表示し、複数選択できます。</p>
+        </div>
       </div>
-      <div class="grid section" id="searchResults"></div>
-      <div class="empty" id="searchEmptyState" hidden>検索条件に合う銘柄が見つかりませんでした。</div>
+      <p class="meta" id="searchCountLabel">検索条件に合う銘柄を表示します</p>
+      <div class="layout section">
+        <div>
+          <div class="grid" id="searchResults"></div>
+          <div class="empty" id="searchEmptyState" hidden>検索条件に合う銘柄が見つかりませんでした。</div>
+        </div>
+        <aside class="detail" id="searchDetailPanel"></aside>
+      </div>
     </section>
 
     <section class="page" data-page="recommend">
@@ -1019,6 +1243,7 @@
         </div>
       </div>
       <div class="card quiz" id="quiz"></div>
+      <aside class="detail section" id="diagnosisDetailPanel"></aside>
     </section>
 
     <section class="page" data-page="map">
@@ -1035,6 +1260,7 @@
         <span class="axis top">香り華やか</span>
         <span class="axis bottom">食事向き</span>
       </div>
+      <aside class="detail map-detail" id="mapDetail"></aside>
     </section>
 
     <section class="hero" hidden>
@@ -1217,13 +1443,19 @@
       activeFeatures: new Set(),
       selectedId: sakes[0]?.id || "dassai45",
       query: "",
+      searchDrinkabilityLevels: new Set(),
       quiz: {},
       diagnosis: null,
       page: "home",
       pageHistory: []
     };
 
-    let radarChart;
+    const radarCharts = {};
+    const drinkabilityRankMap = new Map(
+      [...sakes]
+        .sort((a, b) => a.features[0] - b.features[0])
+        .map((sake, index, sorted) => [sake.id, Math.min(5, Math.floor((index / sorted.length) * 5) + 1)])
+    );
 
     function scoreFor(sake) {
       const vectors = [...state.activeFeatures].map(name => featureVectors[name]);
@@ -1252,6 +1484,50 @@
       return items;
     }
 
+    function filteredSearchSakes() {
+      const q = state.query.trim().toLowerCase();
+      return sakes
+        .filter(sake => !q || [sake.name, sake.brewery, sake.prefecture, sake.cluster, ...sake.tags].join(" ").toLowerCase().includes(q))
+        .filter(sake => state.searchDrinkabilityLevels.size === 0 || state.searchDrinkabilityLevels.has(drinkabilityLevel(sake)))
+        .sort((a, b) => stableRandomOrder(a) - stableRandomOrder(b));
+    }
+
+    function drinkabilityLevel(sake) {
+      return drinkabilityRankMap.get(sake.id) || 1;
+    }
+
+    function stableRandomOrder(sake) {
+      const key = `${sake.id}-${sake.name}`;
+      let hash = 0;
+      for (let i = 0; i < key.length; i++) {
+        hash = (hash * 31 + key.charCodeAt(i)) % 1000003;
+      }
+      return hash;
+    }
+
+    function easeRating(sake) {
+      const level = drinkabilityLevel(sake);
+      return `${"★★★★★".slice(0, level)}${"☆☆☆☆☆".slice(0, 5 - level)} <span>${sake.features[0]}点</span>`;
+    }
+
+    function relativeRank(value, values) {
+      const sorted = [...values].sort((a, b) => a - b);
+      const index = sorted.findIndex(item => item >= value);
+      const rank = index < 0 ? sorted.length - 1 : index;
+      return sorted.length <= 1 ? 50 : (rank / (sorted.length - 1)) * 100;
+    }
+
+    function mapPosition(sake) {
+      const xValues = sakes.map(item => item.features[2] - item.features[6] * 0.45 + item.features[1] * 0.2);
+      const yValues = sakes.map(item => item.features[4] + item.features[5] * 0.25 - item.features[3] * 0.35);
+      const xValue = sake.features[2] - sake.features[6] * 0.45 + sake.features[1] * 0.2;
+      const yValue = sake.features[4] + sake.features[5] * 0.25 - sake.features[3] * 0.35;
+      return {
+        x: 8 + relativeRank(xValue, xValues) * 0.84,
+        y: 8 + (100 - relativeRank(yValue, yValues)) * 0.84
+      };
+    }
+
     function goToPage(page, push = true) {
       if (state.page === page) return;
       if (push) state.pageHistory.push(state.page);
@@ -1268,8 +1544,14 @@
     }
 
     function renderPages() {
+      document.querySelector(".app").dataset.currentPage = state.page;
+
       document.querySelectorAll("[data-page]").forEach(page => {
         page.classList.toggle("active", page.dataset.page === state.page);
+      });
+
+      document.querySelectorAll("[data-top-nav]").forEach(button => {
+        button.classList.toggle("active", button.dataset.topNav === state.page);
       });
 
       document.querySelectorAll("[data-page-actions]").forEach(container => {
@@ -1318,7 +1600,6 @@
         button.addEventListener("click", () => {
           state.selectedId = sake.id;
           render();
-          document.getElementById("detailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
         button.innerHTML = `
@@ -1343,18 +1624,34 @@
     function renderSearchResults() {
       const grid = document.getElementById("searchResults");
       const empty = document.getElementById("searchEmptyState");
+      const countLabel = document.getElementById("searchCountLabel");
       if (!grid || !empty) return;
 
-      const items = filteredSakes().slice(0, state.query.trim() ? 24 : 12);
+      const allItems = filteredSearchSakes();
+      const items = allItems.slice(0, state.query.trim() || state.searchDrinkabilityLevels.size > 0 ? 36 : 12);
       grid.innerHTML = "";
       empty.hidden = items.length > 0;
+      if (countLabel) {
+        const queryLabel = state.query.trim() ? `「${state.query.trim()}」` : "すべての銘柄";
+        const selectedLevels = [...state.searchDrinkabilityLevels].sort((a, b) => a - b);
+        const drinkabilityLabel = selectedLevels.length ? ` / 飲みやすさ${selectedLevels.join(", ")}の範囲` : "";
+        countLabel.textContent = `${queryLabel}${drinkabilityLabel}: ${allItems.length}件ヒット（${items.length}件表示）`;
+      }
+      const valueLabel = document.getElementById("drinkabilityValue");
+      if (valueLabel) {
+        const selectedLevels = [...state.searchDrinkabilityLevels].sort((a, b) => a - b);
+        valueLabel.textContent = selectedLevels.length ? selectedLevels.join(" / ") : "指定なし";
+      }
+      document.querySelectorAll("[data-drinkability-level]").forEach(button => {
+        button.classList.toggle("active", state.searchDrinkabilityLevels.has(Number(button.dataset.drinkabilityLevel)));
+      });
 
       items.forEach(sake => {
         const button = document.createElement("button");
         button.className = "card sake-card";
         button.addEventListener("click", () => {
           state.selectedId = sake.id;
-          goToPage("recommend");
+          render();
         });
         button.innerHTML = `
           <div class="sake-top">
@@ -1365,6 +1662,7 @@
             <span class="cluster">${sake.cluster}</span>
           </div>
           <p class="explain">${sake.summary}</p>
+          <div class="ease-rating"><span>飲みやすさ</span><strong>${easeRating(sake)}</strong></div>
           <div class="tags">${sake.tags.slice(0, 6).map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
         `;
         grid.appendChild(button);
@@ -1380,15 +1678,16 @@
       return "★★★★★".slice(0, filled) + "☆☆☆☆☆".slice(0, 5 - filled);
     }
 
-    function renderDetail() {
-      const sake = sakes.find(item => item.id === state.selectedId) || sakes[0];
+    function renderSakeDetail(panel, sake, canvasId) {
+      if (!panel || !sake) return;
+      const shouldResetScroll = panel.dataset.currentSakeId !== sake.id;
       const similar = sakes
         .filter(item => item.id !== sake.id)
         .map(item => ({ item, score: cosine(sake.features, item.features) }))
         .sort((a, b) => b.score - a.score)
         .slice(0, 3);
 
-      const panel = document.getElementById("detailPanel");
+      panel.dataset.currentSakeId = sake.id;
       panel.innerHTML = `
         <div class="card">
           <h3>${sake.name}</h3>
@@ -1396,7 +1695,7 @@
           <p class="lead">${sake.summary}</p>
         </div>
         <div class="card">
-          <div class="radar-wrap"><canvas id="radarCanvas"></canvas></div>
+          <div class="radar-wrap"><canvas id="${canvasId}"></canvas></div>
         </div>
         <div class="card stars">
           ${starRow("飲みやすさ", sake.features[0])}
@@ -1423,19 +1722,43 @@
         });
       });
 
-      renderRadar(sake);
+      renderRadar(sake, canvasId);
+      if (shouldResetScroll) panel.scrollTop = 0;
+    }
+
+    function renderDetail() {
+      const sake = sakes.find(item => item.id === state.selectedId) || sakes[0];
+      renderSakeDetail(document.getElementById("detailPanel"), sake, "radarCanvas");
+    }
+
+    function renderSearchDetail() {
+      const sake = sakes.find(item => item.id === state.selectedId) || sakes[0];
+      renderSakeDetail(document.getElementById("searchDetailPanel"), sake, "searchRadarCanvas");
+    }
+
+    function renderDiagnosisDetail() {
+      const panel = document.getElementById("diagnosisDetailPanel");
+      if (!panel) return;
+      const id = state.diagnosis?.detailId;
+      if (!id) {
+        panel.innerHTML = "";
+        return;
+      }
+      const sake = sakes.find(item => item.id === id) || sakes.find(item => item.id === state.selectedId) || sakes[0];
+      renderSakeDetail(panel, sake, "diagnosisRadarCanvas");
     }
 
     function starRow(name, value) {
       return `<div class="star-row"><span>${name}</span><strong>${stars(value)}</strong></div>`;
     }
 
-    function renderRadar(sake) {
-      const canvas = document.getElementById("radarCanvas");
-      if (radarChart) radarChart.destroy();
+    function renderRadar(sake, canvasId = "radarCanvas") {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      if (radarCharts[canvasId]) radarCharts[canvasId].destroy();
 
       if (window.Chart) {
-        radarChart = new Chart(canvas, {
+        radarCharts[canvasId] = new Chart(canvas, {
           type: "radar",
           data: {
             labels,
@@ -1528,6 +1851,8 @@
           vector: base,
           best,
           ranked,
+          focusedId: best.id,
+          detailId: null,
           answered: Object.keys(state.quiz).length
         };
         render();
@@ -1536,6 +1861,15 @@
       quiz.querySelectorAll("[data-diagnosis-sake]").forEach(button => {
         button.addEventListener("click", () => {
           state.selectedId = button.dataset.diagnosisSake;
+          state.diagnosis.focusedId = button.dataset.diagnosisSake;
+          render();
+        });
+      });
+
+      quiz.querySelectorAll("[data-diagnosis-detail]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.selectedId = button.dataset.diagnosisDetail;
+          state.diagnosis.detailId = button.dataset.diagnosisDetail;
           render();
         });
       });
@@ -1543,7 +1877,8 @@
 
     function renderDiagnosisResult() {
       if (!state.diagnosis) return "";
-      const { best, ranked, answered } = state.diagnosis;
+      const { best, ranked, answered, focusedId } = state.diagnosis;
+      const focused = ranked.find(({ sake }) => sake.id === focusedId)?.sake || best;
       const answerNote = answered === quizQuestions.length
         ? "4問すべての回答から嗜好ベクトルを作成しました。"
         : `${answered}問の回答と未回答の標準値から嗜好ベクトルを作成しました。`;
@@ -1551,12 +1886,17 @@
         <div class="diagnosis-result">
           <div>
             <p>診断結果</p>
-            <h4>${best.name}</h4>
+            <h4>${focused.name}</h4>
           </div>
-          <p>${answerNote} 「${best.tags.slice(0, 3).join("」「")}」の傾向が近いため、あなたに合う候補として推薦しています。</p>
+          <p>${answerNote} 「${focused.tags.slice(0, 3).join("」「")}」の傾向が近いため、あなたに合う候補として推薦しています。</p>
+          <div class="diagnosis-summary">
+            <p>${focused.summary}</p>
+          </div>
+          <div class="tags">${focused.tags.slice(0, 6).map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+          <button class="primary" data-diagnosis-detail="${focused.id}" style="min-height:42px">レーダーチャートと詳細を見る</button>
           <div class="mini-rank">
             ${ranked.map(({ sake, score }, index) => `
-              <button data-diagnosis-sake="${sake.id}">
+              <button data-diagnosis-sake="${sake.id}" class="${sake.id === focused.id ? "active" : ""}">
                 <span>${index + 1}. ${sake.name}</span>
                 <small>${Math.round(score * 100)}%</small>
               </button>
@@ -1568,12 +1908,14 @@
 
     function renderMap() {
       const map = document.getElementById("tasteMap");
+      const detail = document.getElementById("mapDetail");
       map.querySelectorAll(".dot").forEach(dot => dot.remove());
       sakes.forEach(sake => {
+        const position = mapPosition(sake);
         const dot = document.createElement("button");
         dot.className = `dot ${sake.id === state.selectedId ? "active" : ""}`;
-        dot.style.left = `calc(${sake.x}% - ${sake.id === state.selectedId ? 5.5 : 3.5}px)`;
-        dot.style.top = `calc(${sake.y}% - ${sake.id === state.selectedId ? 5.5 : 3.5}px)`;
+        dot.style.left = `calc(${position.x}% - ${sake.id === state.selectedId ? 5.5 : 3.5}px)`;
+        dot.style.top = `calc(${position.y}% - ${sake.id === state.selectedId ? 5.5 : 3.5}px)`;
         dot.title = sake.name;
         dot.setAttribute("aria-label", sake.name);
         dot.innerHTML = `<span>${sake.name}</span>`;
@@ -1583,15 +1925,20 @@
         });
         map.appendChild(dot);
       });
+
+      const selected = sakes.find(item => item.id === state.selectedId) || sakes[0];
+      renderSakeDetail(detail, selected, "mapRadarCanvas");
     }
 
     function render() {
       renderPages();
       renderFeatureChips();
       renderSearchResults();
+      renderSearchDetail();
       renderGrid();
       renderDetail();
       renderQuiz();
+      renderDiagnosisDetail();
       renderMap();
     }
 
@@ -1608,13 +1955,26 @@
 
     document.getElementById("searchButton").addEventListener("click", () => {
       state.query = document.getElementById("searchInput").value;
-      const first = filteredSakes()[0];
+      const first = filteredSearchSakes()[0];
       if (first) state.selectedId = first.id;
       render();
     });
 
     document.getElementById("searchInput").addEventListener("keydown", event => {
       if (event.key === "Enter") document.getElementById("searchButton").click();
+    });
+
+    document.querySelectorAll("[data-drinkability-level]").forEach(button => {
+      button.addEventListener("click", event => {
+        const level = Number(event.currentTarget.dataset.drinkabilityLevel);
+        if (state.searchDrinkabilityLevels.has(level)) {
+          state.searchDrinkabilityLevels.delete(level);
+        } else {
+          state.searchDrinkabilityLevels.add(level);
+        }
+        state.query = document.getElementById("searchInput").value;
+        render();
+      });
     });
 
     document.getElementById("themeToggle").addEventListener("click", () => {
